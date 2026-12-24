@@ -93,6 +93,7 @@ table.kt tfoot td.dc{font-size:12px}
 .rt input{width:54px;font-size:14px;padding:5px 2px}.rt select{font-size:12px;padding:5px 1px}
 .bar .btn{font-size:11.5px;padding:7px 1px}
 }
+.mbtns{display:flex;gap:8px;margin-top:16px}.mbtns .btn{flex:1 1 0;min-width:0;color:#000!important;font-weight:800;font-size:16px;padding:13px 4px;border-radius:14px;border:0;text-align:center;font-family:inherit;cursor:pointer}.mbtns .btn.mcan{background:#ffd60a!important}.mbtns .btn.mdel{background:#ff3b30!important}.mbtns .btn.msave{background:#ff9500!important}body.k3b .fab{bottom:58px}body.k3b .bar{bottom:42px}body.k3b #toast{bottom:110px}
 </style>
 </head>
 <body>
@@ -114,7 +115,7 @@ table.kt tfoot td.dc{font-size:12px}
 
 <!-- MONTHS -->
 <section class="screen" id="s-months">
- <div class="hdr"><h1>📅 مہینے <small id="daysLeft" style="font-size:12px;background:#16a34a;border-radius:8px;padding:2px 7px;margin-right:6px"></small></h1><button class="ib" onclick="location.href='index.html'" title="Home">🏠</button><button class="ib" id="mBin">🗑</button><button class="ib" id="mSet">⚙</button></div>
+ <div class="hdr"><h1>📅 مہینے <small id="daysLeft" style="font-size:12px;background:#16a34a;border-radius:8px;padding:2px 7px;margin-right:6px"></small></h1><button class="ib back" onclick="K3.back()">← Back</button><button class="ib" onclick="K3.home()" title="Home">🏠</button><button class="ib" id="mBin">🗑</button><button class="ib" id="mSet">⚙</button></div>
  <div class="wrap"><div class="list" id="monthList"></div><div style="height:70px"></div></div>
  <div class="fab"><button class="btn or" id="addMonth">＋ نیا مہینہ</button></div>
 </section>
@@ -177,7 +178,7 @@ table.kt tfoot td.dc{font-size:12px}
 <div class="modal" id="mName"><div class="sheet">
  <h3 id="mnTitle"></h3>
  <input id="mnInput">
- <div style="display:flex;gap:8px;margin-top:14px"><button class="btn lt" id="mnCancel">منسوخ</button><button class="btn rd" id="mnDel" style="display:none">حذف</button><button class="btn" style="flex:1" id="mnSave">OK</button></div>
+ <div class="mbtns"><button class="btn mcan" id="mnCancel">Cancel</button><button class="btn mdel" id="mnDel" style="display:none">Delete</button><button class="btn msave" id="mnSave">Save</button></div>
 </div></div>
 
 <!-- ITEM PICKER -->
@@ -185,13 +186,13 @@ table.kt tfoot td.dc{font-size:12px}
  <h3>آئٹم منتخب کریں</h3>
  <div class="pick" id="pick"></div>
  <label class="l">تعداد</label><input id="piQty" inputmode="numeric" dir="ltr" placeholder="0">
- <div style="display:flex;gap:8px;margin-top:14px"><button class="btn lt" id="piCancel">منسوخ</button><button class="btn gr" style="flex:1" id="piOk">OK</button></div>
+ <div class="mbtns"><button class="btn mcan" id="piCancel">Cancel</button><button class="btn msave" id="piOk">Save</button></div>
 </div></div>
 
 <!-- DATE -->
 <div class="modal" id="mDate"><div class="sheet">
  <h3>تاریخ</h3><input type="date" id="mdDate" dir="ltr">
- <div style="display:flex;gap:8px;margin-top:14px"><button class="btn lt" id="mdCancel">منسوخ</button><button class="btn gr" style="flex:1" id="mdOk">OK</button></div>
+ <div class="mbtns"><button class="btn mcan" id="mdCancel">Cancel</button><button class="btn msave" id="mdOk">Save</button></div>
 </div></div>
 
 <div id="pdfArea"></div>
@@ -349,15 +350,15 @@ function go(s) {
   if (s === 'set' && CUR !== 'set') setFrom = CUR;
   CUR = s; document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-' + s));
   ({months: renderMonths, kars: renderKars, sheet: renderSheet, rates: renderRates, bin: renderBin, set: renderSet}[s] || (() => {}))();
-  try { if (s !== 'login' && s !== 'months') history.pushState({s}, ''); } catch (e) {}
+  
   window.scrollTo(0, 0);
 }
 function goBack() {
-  const m = document.querySelector('.modal.on'); if (m) { m.classList.remove('on'); return; }
-  const p = {kars: 'months', sheet: 'kars', rates: 'sheet', bin: binFrom, set: setFrom}[CUR]; if (p) go(p);
+  const m = document.querySelector('.modal.on'); if (m) { m.classList.remove('on'); return true; }
+  const p = {kars: 'months', sheet: 'kars', rates: 'sheet', bin: binFrom, set: setFrom}[CUR]; if (p) { go(p); return true; } return false;
 }
-window.addEventListener('popstate', goBack);
-['karBack', 'shBack', 'rtBack', 'binBack', 'setBack'].forEach(id => $(id).onclick = goBack);
+K3.navInit(goBack);
+['karBack', 'shBack', 'rtBack', 'binBack', 'setBack'].forEach(id => $(id).onclick = () => K3.back());
 
 /* ===== name modal ===== */
 let nameCtx = null;

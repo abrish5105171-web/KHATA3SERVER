@@ -2,7 +2,7 @@
  "id": "./",
  "name": "New Khata Karigar + Digi Server",
  "short_name": "Karigar + Digi Server",
- "description": "Digi Khata, Kharcha Sheet aur Karigar Khata ek app mein",
+ "description": "Digi Khata aur Kharcha Sheet + Karigar Khata",
  "lang": "ur",
  "dir": "auto",
  "start_url": "./",
